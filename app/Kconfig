@@ -1,4 +1,4 @@
-config APP_HEARTBEAT_PERIOD
+config APP_HEARTBEAT_PERIOD_MS
     int "App Heartbeat Period (ms)"
     default 500
     range 100 2000
