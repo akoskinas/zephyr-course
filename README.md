@@ -123,43 +123,39 @@ l7_custom_shell_cmds set l6task1_sensor <value in range [0-3]>
 
 ## Open questions
 
-- How to express dependency between a driver and a protocol (such as I2C) or GPIO pins?
-  - in the driver implementation of the sensor in the [linked article](https://bootlin.com/blog/zephyr-implementing-a-device-driver-for-a-sensor/) as well as in the slides:
+- Custom driver implementation
+  - in the lecture: the `yaml` file inside the `dts/bindings` did **not** inlcude the `sensor-device.yaml`
+  - in the live meeting on the same topic: the `yaml` file inside the `dts/bindings` **did** include the `sensor-device.yaml`, as shown in the screenshot below:
+![dts_binding](assets/screenshots/dts_binding_aht10.png)
 
-    ```Kconfig
-        # inside the driver's Kconfig
-        config LSM9DS1
-            bool "LSM9DS1 I2C accelerometer and gyroscope chip"
-            default y
-            depends on DT_HAS_ST_LSM9DS1_ENABLED
-            select I2C # expresses the dependency to the I2C and auto-pulls dependencies
-    ```
+## My Question on testing language support in VS Code
 
-  - for the L6-Task1 using `select GPIO` alone **wasn't sufficient**, as the LED on the board wasn't blinking. Instead explicitly defining a higher priority was necessary, at least for the FRDM-MXCA156 board
-  - similarly, as best practice, is there a way to express the comment in the `l6task1,driver.yaml` in a way Zephyr understands?
-  `# This driver requires a GPIO device aliased as 'app_led' for LED control`
+- what is a good VS code config for also having language support in tests as well?
+- in the `twister-out` there is also a `compile_commands.json` file that somehow should be taken into account, right?
 
-- Is possible to reference another Kconfig symbol from within a range of another Kconfig symbol?
-  Example: the following doesn't build
+## My Question on using Gtest with Ztest in parallel
 
-  ```Kconfig
-    menuconfig L6TASK1_DRIVER
-        bool "L6 Task1 Driver"
-        default y
-        depends on DT_HAS_L6TASK1_DRIVER_ENABLED
-        help
-            Enable the L6 Task1 custom driver for the I2C peripheral
+- isolate different modules to be tested with different tests
+- can they co-exist?
 
-    if L6TASK1_DRIVER
+## My Question on using C++ with Zephyr
 
-    config L6TASK1_DRIVER_INIT_PRIORITY
-        int "L6TASK1 driver initialization priority"
-        default CONFIG_GPIO_INIT_PRIORITY
-        help
-            Initialization priority for the L6TASK1 driver.
+- how easy it is to do so?
+- does it make sense to create an abstraction layer around Zephyr's API calls?
+- does it make sense to create wrappers for services such as logging?
+- any tips?
 
-    endif # L6TASK1_DRIVER
-  ```
+## My question on using different Zephyr config for debug and release config
+
+- how to structure a project for production-grade firmware?
+- in my notes I found:
+  Instead of creating different Kconfig overlays for debug and release/production code, it is better to actually use the **snippets** feature. This allows to have extra overlay on the `prj.conf`
+  Kconfig overlays can be used for simulation / testing, etc
+- any example / reference?
+
+## TODO
+
+- transfer useful knowledge about scripts!
 
 ## Further resources
 
